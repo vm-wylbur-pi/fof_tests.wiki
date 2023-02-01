@@ -10,5 +10,7 @@ There's a nice (though Windows-specific) overview [here](https://gist.github.com
 
 5) Python scripts on a computer can be run with `pyboard.py path/to/script.py`. `print()` commands in the script are written to the terminal. 
 
-6) there are 
-
+6) there are a [variety of methods to install external libraries onto the microcontroller](https://github.com/micropython/micropython-lib). To install [micropython-dotstar](https://github.com/mattytrentini/micropython-dotstar), I used this: 
+```
+mpremote connect $PYBOARD_DEVICE cp path/to/library/file.py :/lib
+```
