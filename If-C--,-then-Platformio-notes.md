@@ -1,0 +1,3 @@
+If we're going to use C++ (or anyway the Arduino world's mostly-simplified version), we should use [Platformio](https://docs.platformio.org/en/latest/what-is-platformio.html) to compile and upload the code to the microcontroller. 
+
+As of Feb 2023, the boards we're using are `nodemcu-32s` in the Platformio library. Every one of our boards will be different, but it's easy enough to adapt the platformio configuration to multiple boards. 
