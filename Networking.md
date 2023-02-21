@@ -1,4 +1,30 @@
-The esp32 supports several networking protols.  [Main docs here](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/index.html)
+The esp32 supports several networking protols.  [Main docs here](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/index.html).  We considered the low-level ESP-NOW (see the bottom of this page), but it looks mostly like a complexity/power tradeoff, and the power demands of WiFi are probably not too big.
+
+
+## Wi-Fi
+
+This would probably be the simplest approach.  If I simply put the controller and all the flowers onto a single wireless network, then a bajillion possibilities become possible, including any other protocol like UDP or [MQTT](https://randomnerdtutorials.com/what-is-mqtt-and-how-it-works/).
+
+The biggest potential downside I can think of would be power consumption, but as far as I can tell, this scales with transmitting data, so maybe it's manageable?. It could be possible that the flowers will transmit very little and/or the actual power used will be small compared with the drain from the lights or the battery, so this isn't an issue.
+
+The esp32 system has a [full wi-fi implementation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_wifi.html).  it also has libraries for credential provisioning (SmartConfig, WiFi Easy Connect), but I think these won't be needed.  We can include the AP name and password in the flower firmware; this seems like a minor thing not to have configurable.
+
+### Access Point
+
+  * The Raspberry Pi is the Access Point
+
+    Five minutes of searching on this didn't turn up any projects on-point, but lots of adjacent stuff. I'm about 80% confident that it's possible to set this up. It's not clear how this would look in the MCP.  And would there be practical limits? (are 150 network hosts too many?)
+
+  * Separate router
+
+    This would keep things pretty standard, and easiest.  The RP and each flower just connect to it in a standard way.  Maintenance laptop could connect as well, in order to shell into the RP. It would also be the highest-power option.  Everything bit of data would need to be transmitted twice, once to the router, then a second time to it's destination.
+
+### Power
+
+How much power does a router need? (some googling suggests that typical routers draw 2-10 watts)  Is it feasible to use a battery for this?  Some camping batteries on Amazon that cost $200-$300 say they hold 300 Wh of energy.  So that might be feasible, though I'm not sure if it's feasible to charge one in a day.
+
+I read that lower frequencies use less power. We won't need much range, and there won't be any obstacles.  But I have no idea what other interference might be out there.  With 150 hosts, should we spread them out over different channels (and is that even possible)?
+
 
 ## ESP-NOW
 
@@ -28,24 +54,3 @@ There is a [micro-python library for ESP-NOW](https://micropython-glenn20.readth
  * Alternative esp-now library](https://development.pycom.io/firmwareapi/pycom/network/espnow/)
 
  * [A well-documented project that used esp-now.](https://circuitcellar.com/research-design-hub/design-solutions/using-esp-now-protocol-part-1/) The controller is also an esp32
-
-## Wi-Fi
-
-This would probably be the simplest approach.  If I simply put the controller and all the flowers onto a single wireless network, then a bajillion possibilities become possible, including any other protocol like UDP or [MQTT](https://randomnerdtutorials.com/what-is-mqtt-and-how-it-works/).
-
-The biggest potential downside I can think of would be power consumption, but as far as I can tell, this scales with transmitting data, so maybe it's manageable?. It could be possible that the flowers will transmit very little and/or the actual power used will be small compared with the drain from the lights or the battery, so this isn't an issue.
-
-The esp32 system has a [full wi-fi implementation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_wifi.html).  it also has libraries for credential provisioning (SmartConfig, WiFi Easy Connect), but I think these won't be needed.  We can include the AP name and password in the flower firmware; this seems like a minor thing not to have configurable.
-
-### Access Point
-
-  * RP is the Access Point
-
-    Five minutes of searching on this didn't turn up any projects on-point, but lots of adjacent stuff. I'm about 80% confident that it's possible to set this up. It's not clear how this would look in the MCP.  And would there be practical limits (are 150 network hosts too many?)
-
-  * Separate router
-
-    This would keep things pretty standard, and easiest.  The RP and each flower just connect to it in a standard way.  Maintenance laptop could connect as well, in order to shell into the RP.
-
-    It would also be the highest-power option, probably.  How much power would the router need? (some googling suggests that typical routers draw 2-10 watts)  Is it feasible to use a battery for this?  Some camping batteries on Amazon that cost $200-$300 say they hold 300 Wh of energy.  So that might be feasible, though I'm not sure if it's feasible to charge one in a day.
-
