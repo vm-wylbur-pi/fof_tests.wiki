@@ -13,7 +13,7 @@ The esp32 system has a [full wi-fi implementation](https://docs.espressif.com/pr
 
   * The Raspberry Pi is the Access Point
 
-    Five minutes of searching on this didn't turn up any projects on-point, but lots of adjacent stuff. I'm about 80% confident that it's possible to set this up. It's not clear how this would look in the MCP.  And would there be practical limits? (are 150 network hosts too many?)
+    This is a fairly straightforward configuration on a linux rpi using either the built-in wifi chip or a usb network interface (which may be nice since you can attach antennas to it).  You can also add an external antenna to pi nano 2w if you want to do some [fun soldering](https://www.tomshardware.com/news/raspberry-pi-zero-2-w-external-antenna-mod).  The AP configuration uses standard Linux tools like [hostapd](https://learn.sparkfun.com/tutorials/setting-up-a-raspberry-pi-3-as-an-access-point/all) or [this tutorial](https://learn.adafruit.com/setting-up-a-raspberry-pi-as-a-wifi-access-point/install-software).  The number of hosts shouldn't be a problem - even the pi zero should be powerful enough to handle simple communications to hundreds of devices.  Running the AP on the pi itself makes it possible to access data about hosts on the network via the pi's DHCP server.
 
   * Separate router
 
