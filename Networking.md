@@ -1,3 +1,37 @@
+## FTP
+
+We can make some utility programs wrapping these, but for now, I want to capture the basic functionality.
+
+Get a listing of the sound files in the root directory of the SD card
+
+```
+﻿/usr/local/opt/tnftp/bin/ftp ftp://fof:fof@192.168.1.207 <<EOF
+cd SD
+dir *.wav
+bye
+EOF
+```
+
+Upload a file to the root of the SD card on a flower
+
+```
+﻿/usr/local/opt/tnftp/bin/ftp ftp://fof:fof@192.168.1.207 <<EOF
+binary
+put /Users/jeff/Documents/fof-wav-files/other-gettysburg.wav SD/other-gettysburg.wav
+bye
+EOF
+```
+
+Connect to a flower's FTP server, getting an interactive FTP prompt, for ad hoc work:
+
+```
+﻿/usr/local/opt/tnftp/bin/ftp ftp://fof:fof@192.168.1.207
+```
+
+
+
+
+
 The esp32 supports several networking protols.  [Main docs here](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/index.html).  We considered the low-level ESP-NOW (see the bottom of this page), but it looks mostly like a complexity/power tradeoff, and the power demands of WiFi are probably not too big.
 
 
